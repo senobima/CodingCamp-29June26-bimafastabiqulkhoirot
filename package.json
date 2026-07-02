@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 {
   "name": "todo-life-dashboard",
   "version": "1.0.0",
@@ -13,3 +14,20 @@
     "vitest": "2.1.9"
   }
 }
+=======
+{
+  "name": "todo-life-dashboard",
+  "version": "1.0.0",
+  "description": "A single-page life dashboard with greeting, Pomodoro timer, to-do list, and quick links.",
+  "type": "module",
+  "scripts": {
+    "test": "vitest --run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "fast-check": "3.22.0",
+    "jsdom": "25.0.1",
+    "vitest": "2.1.9"
+  }
+}
+>>>>>>> dc941aa20d5e0a686ec3a949718d36feb86f3c7f
