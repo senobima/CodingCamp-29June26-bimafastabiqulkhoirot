@@ -1,11 +1,10 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>To-Do List Life Dashboard</title>
-  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
 <body>
   <!-- ═══════════════════════════════════════════
@@ -19,28 +18,33 @@
         type="button"
         aria-label="Toggle dark/light theme"
         title="Toggle theme"
-      >🌙 Toggle Theme</button>
+      >
+        <span class="toggle-icon toggle-icon-moon" aria-hidden="true">🌙</span>
+        <span class="toggle-icon toggle-icon-sun" aria-hidden="true">☀️</span>
+        <span class="toggle-text">Theme</span>
+      </button>
     </nav>
   </header>
 
   <!-- ═══════════════════════════════════════════
-       Main content — four-panel dashboard grid
+       Main content — centered card layout
   ═══════════════════════════════════════════ -->
   <main>
-    <div class="dashboard-grid">
-
-      <!-- ─── Greeting Panel ───────────────────── -->
-      <section class="panel panel-greeting" aria-label="Greeting">
-        <h2 class="panel-title">Hello!</h2>
-        <p id="greeting-date" aria-live="polite"></p>
-        <p id="greeting-time" class="greeting-time" aria-live="polite" aria-atomic="true"></p>
-        <p id="greeting-text" class="greeting-text" aria-live="polite"></p>
+    <div class="container">
+      
+      <!-- ─── Greeting Section ───────────────────── -->
+      <section class="card greeting-card" aria-label="Greeting">
+        <div class="greeting-content">
+          <p id="greeting-date" class="greeting-date"></p>
+          <p id="greeting-time" class="greeting-time" aria-live="polite" aria-atomic="true"></p>
+          <p id="greeting-text" class="greeting-text" aria-live="polite"></p>
+        </div>
       </section>
 
-      <!-- ─── Focus Timer Panel ────────────────── -->
-      <section class="panel panel-timer" aria-label="Focus Timer">
-        <h2 class="panel-title">Focus Timer</h2>
-
+      <!-- ─── Focus Timer Card ───────────────────── -->
+      <section class="card timer-card" aria-label="Focus Timer">
+        <h2 class="card-title">Focus Timer</h2>
+        
         <!-- Mode selection buttons -->
         <div class="timer-modes" role="group" aria-label="Timer mode">
           <button type="button" data-mode="focus"      class="timer-mode-btn active" aria-pressed="true">Focus</button>
@@ -69,9 +73,9 @@
         ></div>
       </section>
 
-      <!-- ─── Task List Panel ───────────────────── -->
-      <section class="panel panel-tasks" aria-label="Task List">
-        <h2 class="panel-title">Tasks</h2>
+      <!-- ─── Task List Card ──────────────────────── -->
+      <section class="card tasks-card" aria-label="Task List">
+        <h2 class="card-title">Tasks</h2>
 
         <!-- Add-task form -->
         <form id="task-form" novalidate>
@@ -107,9 +111,9 @@
         <ul id="task-list" class="task-list" aria-label="Your tasks"></ul>
       </section>
 
-      <!-- ─── Quick Links Panel ─────────────────── -->
-      <section class="panel panel-quicklinks" aria-label="Quick Links">
-        <h2 class="panel-title">Quick Links</h2>
+      <!-- ─── Quick Links Card ───────────────────── -->
+      <section class="card quicklinks-card" aria-label="Quick Links">
+        <h2 class="card-title">Quick Links</h2>
 
         <!-- Add-link form -->
         <form id="quicklinks-form" novalidate>
@@ -144,162 +148,9 @@
         <div id="quicklinks-list" class="quicklinks-list" aria-label="Your quick links"></div>
       </section>
 
-    </div><!-- /.dashboard-grid -->
+    </div><!-- /.container -->
   </main>
 
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
-=======
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>To-Do List Life Dashboard</title>
-  <link rel="stylesheet" href="styles/main.css" />
-</head>
-<body>
-  <!-- ═══════════════════════════════════════════
-       Site header — theme toggle lives here
-  ═══════════════════════════════════════════ -->
-  <header class="site-header">
-    <h1 class="site-title">To-Do List Life Dashboard</h1>
-    <nav class="site-nav" aria-label="Site controls">
-      <button
-        id="theme-toggle"
-        type="button"
-        aria-label="Toggle dark/light theme"
-        title="Toggle theme"
-      >🌙 Toggle Theme</button>
-    </nav>
-  </header>
-
-  <!-- ═══════════════════════════════════════════
-       Main content — four-panel dashboard grid
-  ═══════════════════════════════════════════ -->
-  <main>
-    <div class="dashboard-grid">
-
-      <!-- ─── Greeting Panel ───────────────────── -->
-      <section class="panel panel-greeting" aria-label="Greeting">
-        <h2 class="panel-title">Hello!</h2>
-        <p id="greeting-date" aria-live="polite"></p>
-        <p id="greeting-time" class="greeting-time" aria-live="polite" aria-atomic="true"></p>
-        <p id="greeting-text" class="greeting-text" aria-live="polite"></p>
-      </section>
-
-      <!-- ─── Focus Timer Panel ────────────────── -->
-      <section class="panel panel-timer" aria-label="Focus Timer">
-        <h2 class="panel-title">Focus Timer</h2>
-
-        <!-- Mode selection buttons -->
-        <div class="timer-modes" role="group" aria-label="Timer mode">
-          <button type="button" data-mode="focus"      class="timer-mode-btn active" aria-pressed="true">Focus</button>
-          <button type="button" data-mode="shortBreak" class="timer-mode-btn"        aria-pressed="false">Short Break</button>
-          <button type="button" data-mode="longBreak"  class="timer-mode-btn"        aria-pressed="false">Long Break</button>
-        </div>
-
-        <!-- Countdown display -->
-        <div id="timer-display" class="timer-display" aria-live="polite" aria-atomic="true">25:00</div>
-
-        <!-- Controls -->
-        <div class="timer-controls">
-          <button id="timer-start" type="button" class="btn btn-primary">Start</button>
-          <button id="timer-stop"  type="button" class="btn">Stop</button>
-          <button id="timer-reset" type="button" class="btn">Reset</button>
-        </div>
-
-        <!-- Notification banner (hidden by default) -->
-        <div
-          id="timer-notification"
-          class="timer-notification"
-          role="status"
-          aria-live="polite"
-          aria-hidden="true"
-          hidden
-        ></div>
-      </section>
-
-      <!-- ─── Task List Panel ───────────────────── -->
-      <section class="panel panel-tasks" aria-label="Task List">
-        <h2 class="panel-title">Tasks</h2>
-
-        <!-- Add-task form -->
-        <form id="task-form" novalidate>
-          <div class="form-row">
-            <label for="task-input" class="sr-only">New task</label>
-            <input
-              id="task-input"
-              type="text"
-              class="form-input"
-              placeholder="Add a new task…"
-              maxlength="500"
-              autocomplete="off"
-              aria-describedby="task-error"
-            />
-            <button type="submit" class="btn btn-primary">Add</button>
-          </div>
-        </form>
-
-        <!-- Sort control -->
-        <div class="sort-row">
-          <label for="task-sort" class="sort-label">Sort by:</label>
-          <select id="task-sort" class="form-select">
-            <option value="status">Status (incomplete first)</option>
-            <option value="az">A → Z</option>
-            <option value="za">Z → A</option>
-          </select>
-        </div>
-
-        <!-- Inline error -->
-        <p id="task-error" class="error-msg" role="alert" hidden></p>
-
-        <!-- Task list -->
-        <ul id="task-list" class="task-list" aria-label="Your tasks"></ul>
-      </section>
-
-      <!-- ─── Quick Links Panel ─────────────────── -->
-      <section class="panel panel-quicklinks" aria-label="Quick Links">
-        <h2 class="panel-title">Quick Links</h2>
-
-        <!-- Add-link form -->
-        <form id="quicklinks-form" novalidate>
-          <div class="form-row">
-            <label for="quicklinks-label" class="sr-only">Link label</label>
-            <input
-              id="quicklinks-label"
-              type="text"
-              class="form-input"
-              placeholder="Label (e.g. GitHub)"
-              autocomplete="off"
-            />
-          </div>
-          <div class="form-row">
-            <label for="quicklinks-url" class="sr-only">URL</label>
-            <input
-              id="quicklinks-url"
-              type="url"
-              class="form-input"
-              placeholder="https://example.com"
-              autocomplete="off"
-              aria-describedby="quicklinks-error"
-            />
-            <button type="submit" class="btn btn-primary">Add</button>
-          </div>
-        </form>
-
-        <!-- Inline error -->
-        <p id="quicklinks-error" class="error-msg" role="alert" hidden></p>
-
-        <!-- Links list -->
-        <div id="quicklinks-list" class="quicklinks-list" aria-label="Your quick links"></div>
-      </section>
-
-    </div><!-- /.dashboard-grid -->
-  </main>
-
-  <script type="module" src="js/app.js"></script>
-</body>
-</html>
->>>>>>> dc941aa20d5e0a686ec3a949718d36feb86f3c7f
